@@ -6,6 +6,7 @@ import MetricsCards from "@/components/metrics-cards";
 import ReportsTable from "@/components/reports-table";
 import AdminClients from "@/components/admin-clients";
 import AdminFindings from "@/components/admin-findings";
+import AdminUsers from "@/components/admin-users";
 import AdminAPI from "@/components/admin-api";
 import AdminDatabase from "@/components/admin-database";
 import RoleSwitcher from "@/components/role-switcher";
@@ -60,7 +61,7 @@ export default function AdminDashboard() {
   const { user } = useAuth();
 
   return (
-    <div className="flex h-screen bg-slate-50">
+    <div className="flex flex-1 min-h-0 bg-slate-50">
       <Sidebar activeView={activeView} setActiveView={setActiveView} />
       
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -88,6 +89,7 @@ export default function AdminDashboard() {
           {activeView === "reports" && <ReportsTable />}
           {activeView === "clients" && <AdminClients />}
           {activeView === "findings" && <AdminFindings />}
+          {activeView === "users" && <AdminUsers />}
           {/* Red Team Function Views */}
           {activeView === "red-scheduler" && (
             <div className="space-y-6">

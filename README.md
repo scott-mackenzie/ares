@@ -1,6 +1,35 @@
 # ARES - Advanced Cybersecurity Reporting Platform
 
-A comprehensive cybersecurity reporting platform designed for penetration testing workflows, featuring secure client portals, advanced vulnerability management, and role-based access control for administrators, partners, and clients.
+A comprehensive cybersecurity reporting platform designed for penetration testing workflows, featuring secure multi-role portals, advanced vulnerability management, and role-based access control (RBAC) for Administrators, Partners, Direct Clients, Partner Clients, and End Users.
+
+## Downstream Development Team Notice (Upstream Handoff)
+
+> **Action required for downstream development teams**: This repository (`scott-mackenzie/ares`) is the **upstream** source of truth. Pull these changes into your **downstream** dev branches/environments, apply the database migration below, and run the downstream verification checklist before promoting to staging or production.
+
+### Upstream Changes Ready for Downstream Dev Testing
+- **5-Role RBAC Model**: Expanded roles to `admin`, `partner`, `direct_client`, `partner_client`, and `end_user` (legacy `client` normalizes to `direct_client`), with dedicated portal views for each role (including the new `EndUserPortal` and distinct `Direct Client` vs `Partner Client` portal views).
+- **Email/Password Authentication & First-Login Password Change**: Added salted `scrypt` password hashing (`server/authUtils.ts`), `POST /api/auth/login`, `POST /api/auth/logout`, and `POST /api/auth/change-password` alongside Replit OIDC. Accounts flagged with `must_change_password = true` automatically prompt for a password change after first sign-in.
+- **Admin RBAC Impersonation**: Added admin-only impersonation (`POST /api/auth/impersonate` and `POST /api/auth/impersonate/stop`) with a top RBAC View Switcher banner to preview any of the 5 RBAC roles or impersonate a specific user account while enforcing that target role's API permissions.
+- **User Management**: Added Admin-only user management endpoints (`GET/POST /api/users`, `PATCH/DELETE /api/users/:id`) and the **User Management** view in the Admin Portal (create, edit, disable, delete, password reset, and per-user impersonation).
+- **Local PostgreSQL Compatibility**: Updated `server/db.ts` to use `node-postgres` (`pg`) when `DATABASE_URL` points to `localhost` or `127.0.0.1`, while preserving `@neondatabase/serverless` for Neon URLs.
+
+### Downstream Dev Migration Steps
+1. Pull the latest upstream branch into your downstream dev environment and run `npm install`.
+2. Apply the new `users` columns to your dev PostgreSQL database (also reflected in `database/schema-setup.sql` and `shared/schema.ts`):
+   ```sql
+   ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash varchar;
+   ALTER TABLE users ADD COLUMN IF NOT EXISTS must_change_password boolean NOT NULL DEFAULT false;
+   ALTER TABLE users ADD COLUMN IF NOT EXISTS is_active boolean NOT NULL DEFAULT true;
+   ALTER TABLE users ADD COLUMN IF NOT EXISTS organization varchar;
+   ```
+3. Provision or update your dev administrator account with a hashed initial password and `must_change_password = true` (do not commit credentials to source control).
+
+### Downstream Dev Testing Checklist
+- [ ] Sign in with email/password on the landing page and confirm the first-login Change Password modal opens when `must_change_password` is `true`.
+- [ ] Update the password and confirm the previous password is rejected (HTTP 401) and the new password succeeds (HTTP 200).
+- [ ] Use the top **RBAC View Switcher** as Admin to impersonate **Partner**, **Direct Client**, **Partner Client**, and **End User**, confirming each portal renders and admin-only routes (`/api/users`) return HTTP 403 while impersonating.
+- [ ] Click **Exit Impersonation** and confirm full Admin access is restored.
+- [ ] In **Admin > User Management**, create, edit, impersonate, and delete a test user across roles.
 
 ## 🛡️ Project Overview
 

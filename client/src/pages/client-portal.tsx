@@ -4,18 +4,27 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Download, Eye, Calendar, AlertTriangle, FileText, Shield } from "lucide-react";
-import RoleSwitcher from "@/components/role-switcher";
 import ClientSidebar from "@/components/client-sidebar";
 import UserProfileDropdown from "@/components/user-profile-dropdown";
 import ClientMessages from "@/components/client-messages";
 import ClientDownloads from "@/components/client-downloads";
-import type { Report } from "@shared/schema";
 
-export default function ClientPortal() {
+interface ClientPortalProps {
+  variant?: "direct_client" | "partner_client";
+}
+
+export default function ClientPortal({ variant = "direct_client" }: ClientPortalProps) {
   const { toast } = useToast();
-  const { isAuthenticated, isLoading, user } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
   const [activeView, setActiveView] = useState("dashboard");
+
+  const isPartnerClient = variant === "partner_client";
+  const portalTitle = isPartnerClient ? "Partner Client Portal" : "Direct Client Portal";
+  const portalSubtitle = isPartnerClient
+    ? "Access partner-delivered security reports and coordinate with your security partner"
+    : "Access your direct security assessment reports and communicate with the ARES team";
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -31,7 +40,7 @@ export default function ClientPortal() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const { data: reports = [], isLoading: reportsLoading } = useQuery({
+  const { data: reports = [], isLoading: reportsLoading } = useQuery<any[]>({
     queryKey: ["/api/reports"],
     enabled: isAuthenticated,
   });
@@ -45,16 +54,32 @@ export default function ClientPortal() {
   }
 
   return (
-    <div className="flex h-screen bg-slate-50">
-      <ClientSidebar activeView={activeView} setActiveView={setActiveView} />
+    <div className="flex flex-1 min-h-0 bg-slate-50">
+      <ClientSidebar
+        activeView={activeView}
+        setActiveView={setActiveView}
+        portalLabel={portalTitle}
+      />
       
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
         <header className="bg-white border-b border-gray-200 px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Client Portal</h1>
-              <p className="text-gray-600">Access your security reports and communicate with your team</p>
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-bold text-gray-900">{portalTitle}</h1>
+                <Badge
+                  variant="outline"
+                  className={
+                    isPartnerClient
+                      ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                      : "bg-blue-50 text-blue-700 border-blue-200"
+                  }
+                >
+                  {isPartnerClient ? "Partner-Managed" : "Direct Account"}
+                </Badge>
+              </div>
+              <p className="text-gray-600">{portalSubtitle}</p>
             </div>
             <UserProfileDropdown />
           </div>

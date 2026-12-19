@@ -34,7 +34,7 @@ export default function PartnerPortal() {
   if (!user) return null;
 
   return (
-    <div className="flex h-screen bg-slate-50">
+    <div className="flex flex-1 min-h-0 bg-slate-50">
       <PartnerSidebar activeView={activeView} setActiveView={setActiveView} />
       
       <div className="flex-1 flex flex-col overflow-hidden">

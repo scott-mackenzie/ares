@@ -68,43 +68,6 @@ export default function PartnerSidebar({ activeView, setActiveView }: PartnerSid
           })}
         </div>
 
-        {/* Portal Switcher */}
-        <div className="px-4 mt-8">
-          <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">
-            Switch Portal
-          </div>
-          <div className="space-y-2">
-            {portals.map((portal) => {
-              const Icon = portal.icon;
-              return (
-                <button
-                  key={portal.id}
-                  onClick={() => {
-                    const roleMap = {
-                      admin: 'admin',
-                      client: 'client', 
-                      partner: 'partner'
-                    };
-                    const targetRole = roleMap[portal.id as keyof typeof roleMap];
-                    if (targetRole) {
-                      fetch('/api/auth/role', {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ role: targetRole })
-                      }).then(() => {
-                        window.location.reload();
-                      });
-                    }
-                  }}
-                  className="flex items-center px-4 py-2 text-slate-400 hover:bg-slate-700 hover:text-white rounded transition-colors w-full text-left"
-                >
-                  <Icon className="w-4 h-4 mr-3" />
-                  {portal.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </nav>
     </div>
   );

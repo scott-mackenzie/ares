@@ -1,9 +1,9 @@
-import { Pool, neonConfig } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-serverless';
+import { Pool as NeonPool, neonConfig } from '@neondatabase/serverless';
+import { drizzle as drizzleNeon } from 'drizzle-orm/neon-serverless';
+import pg from 'pg';
+import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import ws from "ws";
 import * as schema from "@shared/schema";
-
-neonConfig.webSocketConstructor = ws;
 
 if (!process.env.DATABASE_URL) {
   throw new Error(
@@ -11,5 +11,23 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-export const db = drizzle({ client: pool, schema });
+const isLocalDb =
+  process.env.DATABASE_URL.includes("localhost") ||
+  process.env.DATABASE_URL.includes("127.0.0.1");
+
+let pool: any;
+let db: ReturnType<typeof drizzlePg<typeof schema>>;
+
+if (isLocalDb) {
+  pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  db = drizzlePg({ client: pool, schema });
+} else {
+  neonConfig.webSocketConstructor = ws;
+  const neonPool = new NeonPool({ connectionString: process.env.DATABASE_URL });
+  pool = neonPool;
+  db = drizzleNeon({ client: neonPool, schema }) as unknown as ReturnType<
+    typeof drizzlePg<typeof schema>
+  >;
+}
+
+export { pool, db };

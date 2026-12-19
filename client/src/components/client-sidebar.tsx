@@ -16,9 +16,14 @@ import {
 interface ClientSidebarProps {
   activeView: string;
   setActiveView: (view: string) => void;
+  portalLabel?: string;
 }
 
-export default function ClientSidebar({ activeView, setActiveView }: ClientSidebarProps) {
+export default function ClientSidebar({
+  activeView,
+  setActiveView,
+  portalLabel = "Direct Client Portal",
+}: ClientSidebarProps) {
   const { user } = useAuth();
 
   const handleLogout = () => {
@@ -46,7 +51,7 @@ export default function ClientSidebar({ activeView, setActiveView }: ClientSideb
           <Shield className="h-8 w-8 text-primary" />
           <span className="text-xl font-bold">ARES</span>
         </div>
-        <div className="text-sm text-purple-300 mt-1">Client Portal</div>
+        <div className="text-sm text-purple-300 mt-1">{portalLabel}</div>
       </div>
 
       {/* Navigation Menu */}
@@ -69,43 +74,6 @@ export default function ClientSidebar({ activeView, setActiveView }: ClientSideb
           })}
         </div>
 
-        {/* Portal Switcher */}
-        <div className="px-4 mt-8">
-          <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">
-            Switch Portal
-          </div>
-          <div className="space-y-2">
-            {portals.map((portal) => {
-              const Icon = portal.icon;
-              return (
-                <button
-                  key={portal.id}
-                  onClick={() => {
-                    const roleMap = {
-                      admin: 'admin',
-                      client: 'client', 
-                      partner: 'partner'
-                    };
-                    const targetRole = roleMap[portal.id as keyof typeof roleMap];
-                    if (targetRole) {
-                      fetch('/api/auth/role', {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ role: targetRole })
-                      }).then(() => {
-                        window.location.reload();
-                      });
-                    }
-                  }}
-                  className="flex items-center px-4 py-2 text-slate-400 hover:bg-slate-700 hover:text-white rounded transition-colors w-full text-left"
-                >
-                  <Icon className="w-4 h-4 mr-3" />
-                  {portal.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </nav>
     </div>
   );

@@ -8,10 +8,12 @@ import Landing from "@/pages/landing";
 import AdminDashboard from "@/pages/admin-dashboard";
 import ClientPortal from "@/pages/client-portal";
 import PartnerPortal from "@/pages/partner-portal";
+import EndUserPortal from "@/pages/end-user-portal";
 import NotFound from "@/pages/not-found";
+import ImpersonationBanner from "@/components/impersonation-banner";
 
 function Router() {
-  const { isAuthenticated, isLoading, user } = useAuth();
+  const { isAuthenticated, isLoading, effectiveRole } = useAuth();
 
   if (isLoading) {
     return (
@@ -21,28 +23,52 @@ function Router() {
     );
   }
 
-  return (
-    <Switch>
-      {!isAuthenticated ? (
+  if (!isAuthenticated) {
+    return (
+      <Switch>
         <Route path="/" component={Landing} />
-      ) : user?.role === 'admin' ? (
-        <>
-          <Route path="/" component={AdminDashboard} />
-          <Route path="/dashboard" component={AdminDashboard} />
-        </>
-      ) : user?.role === 'partner' ? (
-        <>
-          <Route path="/" component={PartnerPortal} />
-          <Route path="/partner" component={PartnerPortal} />
-        </>
-      ) : (
-        <>
-          <Route path="/" component={ClientPortal} />
-          <Route path="/portal" component={ClientPortal} />
-        </>
-      )}
-      <Route component={NotFound} />
-    </Switch>
+        <Route component={Landing} />
+      </Switch>
+    );
+  }
+
+  return (
+    <div className="h-screen flex flex-col overflow-hidden">
+      <ImpersonationBanner />
+      <Switch>
+        {effectiveRole === "admin" && (
+          <>
+            <Route path="/" component={AdminDashboard} />
+            <Route path="/dashboard" component={AdminDashboard} />
+          </>
+        )}
+        {effectiveRole === "partner" && (
+          <>
+            <Route path="/" component={PartnerPortal} />
+            <Route path="/partner" component={PartnerPortal} />
+          </>
+        )}
+        {effectiveRole === "direct_client" && (
+          <>
+            <Route path="/">{() => <ClientPortal variant="direct_client" />}</Route>
+            <Route path="/portal">{() => <ClientPortal variant="direct_client" />}</Route>
+          </>
+        )}
+        {effectiveRole === "partner_client" && (
+          <>
+            <Route path="/">{() => <ClientPortal variant="partner_client" />}</Route>
+            <Route path="/portal">{() => <ClientPortal variant="partner_client" />}</Route>
+          </>
+        )}
+        {effectiveRole === "end_user" && (
+          <>
+            <Route path="/" component={EndUserPortal} />
+            <Route path="/end-user" component={EndUserPortal} />
+          </>
+        )}
+        <Route component={NotFound} />
+      </Switch>
+    </div>
   );
 }
 

@@ -76,7 +76,11 @@ CREATE TABLE "users" (
 	"first_name" varchar,
 	"last_name" varchar,
 	"profile_image_url" varchar,
-	"role" varchar DEFAULT 'client' NOT NULL,
+	"role" varchar DEFAULT 'direct_client' NOT NULL,
+	"password_hash" varchar,
+	"must_change_password" boolean DEFAULT false NOT NULL,
+	"is_active" boolean DEFAULT true NOT NULL,
+	"organization" varchar,
 	"created_at" timestamp DEFAULT now(),
 	"updated_at" timestamp DEFAULT now(),
 	CONSTRAINT "users_email_unique" UNIQUE("email")

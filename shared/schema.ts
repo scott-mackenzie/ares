@@ -24,14 +24,46 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table (required for Replit Auth)
+// RBAC Roles
+export const RBAC_ROLES = [
+  "admin",
+  "partner",
+  "direct_client",
+  "partner_client",
+  "end_user",
+] as const;
+
+export type RbacRole = (typeof RBAC_ROLES)[number];
+
+export const RBAC_ROLE_LABELS: Record<RbacRole, string> = {
+  admin: "Admin",
+  partner: "Partner",
+  direct_client: "Direct Client",
+  partner_client: "Partner Client",
+  end_user: "End User",
+};
+
+export function normalizeRole(role?: string | null): RbacRole {
+  if (!role) return "end_user";
+  if (role === "client") return "direct_client";
+  if ((RBAC_ROLES as readonly string[]).includes(role)) {
+    return role as RbacRole;
+  }
+  return "end_user";
+}
+
+// User storage table (Replit Auth + local email/password + RBAC)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().notNull(),
   email: varchar("email").unique(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
-  role: varchar("role").notNull().default("client"), // admin, client
+  role: varchar("role").notNull().default("direct_client"), // admin, partner, direct_client, partner_client, end_user
+  passwordHash: varchar("password_hash"),
+  mustChangePassword: boolean("must_change_password").notNull().default(false),
+  isActive: boolean("is_active").notNull().default(true),
+  organization: varchar("organization"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -174,6 +206,10 @@ export const insertUserSchema = createInsertSchema(users).pick({
   lastName: true,
   profileImageUrl: true,
   role: true,
+  passwordHash: true,
+  mustChangePassword: true,
+  isActive: true,
+  organization: true,
 });
 
 export const insertClientSchema = createInsertSchema(clients).omit({
@@ -207,6 +243,16 @@ export const insertClientAccessSchema = createInsertSchema(clientAccess).omit({
 // Types
 export type UpsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+export type PublicUser = Omit<User, "passwordHash">;
+export type AuthUserResponse = PublicUser & {
+  impersonation?: {
+    active: boolean;
+    mode: "role" | "user";
+    targetRole: RbacRole;
+    targetUserId?: string;
+    realUser: Pick<PublicUser, "id" | "email" | "firstName" | "lastName" | "role">;
+  } | null;
+};
 export type InsertClient = z.infer<typeof insertClientSchema>;
 export type Client = typeof clients.$inferSelect;
 export type InsertReport = z.infer<typeof insertReportSchema>;

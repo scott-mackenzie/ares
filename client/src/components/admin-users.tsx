@@ -206,7 +206,7 @@ export default function AdminUsers() {
       queryClient.invalidateQueries();
       toast({
         title: "Impersonating User",
-        description: `Now viewing ARES as ${target.firstName} ${target.lastName} (${RBAC_ROLE_LABELS[normalizeRole(target.role)]}).`,
+        description: `Now viewing MARS as ${target.firstName} ${target.lastName} (${RBAC_ROLE_LABELS[normalizeRole(target.role)]}).`,
       });
     },
     onError: (err: Error) => {

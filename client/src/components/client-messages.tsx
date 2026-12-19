@@ -62,7 +62,7 @@ export default function ClientMessages() {
       id: 3,
       subject: "Monthly Security Report Available",
       message: "Your monthly security report is now available for download in the reports section.",
-      sender: "ARES System",
+      sender: "MARS System",
       senderType: "system",
       timestamp: "2024-01-13 09:00",
       priority: "normal",

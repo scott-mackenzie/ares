@@ -196,7 +196,7 @@ export default function AdminDashboard() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-3xl font-bold text-gray-900">ARES.AI - Red Team</h2>
+                  <h2 className="text-3xl font-bold text-gray-900">MARS.AI - Red Team</h2>
                   <p className="text-gray-600">AI-powered offensive security assistance</p>
                 </div>
               </div>
@@ -210,7 +210,7 @@ export default function AdminDashboard() {
                 <CardContent>
                   <div className="text-center py-8 text-gray-500">
                     <Bot className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                    <p>ARES.AI is ready to assist with offensive security operations.</p>
+                    <p>MARS.AI is ready to assist with offensive security operations.</p>
                     <Button className="mt-4">Start AI Session</Button>
                   </div>
                 </CardContent>

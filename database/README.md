@@ -1,6 +1,6 @@
-# ARES Platform Database Setup
+# MARS (Manage, Adversarial, Risk, System) Database Setup
 
-This directory contains all database schema and migration files needed to deploy the ARES Cybersecurity Platform on external hosting providers.
+This directory contains all database schema and migration files needed to deploy the MARS (Manage, Adversarial, Risk, System) platform on external hosting providers.
 
 ## Files Overview
 
@@ -22,24 +22,24 @@ This directory contains all database schema and migration files needed to deploy
 1. **Create PostgreSQL Database**
    ```bash
    # Create database (adjust connection details for your hosting provider)
-   createdb ares_platform
+   createdb mars_platform
    ```
 
 2. **Run Schema Setup**
    ```bash
    # Import main schema
-   psql -d ares_platform -f database/schema-setup.sql
+   psql -d mars_platform -f database/schema-setup.sql
    
    # Add performance indexes
-   psql -d ares_platform -f database/performance-indexes.sql
+   psql -d mars_platform -f database/performance-indexes.sql
    
    # (Optional) Add sample data for testing
-   psql -d ares_platform -f database/sample-data.sql
+   psql -d mars_platform -f database/sample-data.sql
    ```
 
 3. **Configure Environment Variables**
    ```bash
-   export DATABASE_URL="postgresql://username:password@host:port/ares_platform"
+   export DATABASE_URL="postgresql://username:password@host:port/mars_platform"
    ```
 
 ### Option 2: Using Drizzle Migrations (Development)
@@ -51,7 +51,7 @@ This directory contains all database schema and migration files needed to deploy
 
 2. **Configure Database URL**
    ```bash
-   export DATABASE_URL="postgresql://username:password@host:port/ares_platform"
+   export DATABASE_URL="postgresql://username:password@host:port/mars_platform"
    ```
 
 3. **Run Migrations**
@@ -95,7 +95,7 @@ PGHOST=your-postgres-host
 PGPORT=5432
 PGUSER=your-username
 PGPASSWORD=your-password
-PGDATABASE=ares_platform
+PGDATABASE=mars_platform
 ```
 
 ## Security Considerations

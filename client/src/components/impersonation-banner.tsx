@@ -40,7 +40,7 @@ export default function ImpersonationBanner() {
         description:
           role === "admin"
             ? "You are back in your full administrator view."
-            : `Viewing ARES with ${RBAC_ROLE_LABELS[role]} RBAC permissions.`,
+            : `Viewing MARS with ${RBAC_ROLE_LABELS[role]} RBAC permissions.`,
       });
     },
     onError: (err: Error) => {

@@ -59,7 +59,7 @@ export default function Landing() {
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center space-x-2">
               <Shield className="h-8 w-8 text-primary" />
-              <span className="text-2xl font-bold text-white">ARES</span>
+              <span className="text-2xl font-bold text-white">MARS</span>
             </div>
             <Button
               onClick={() => setLoginOpen(true)}
@@ -76,20 +76,20 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Advanced Cybersecurity
+              Manage, Adversarial,
               <br />
-              <span className="text-primary">Reporting Platform</span>
+              <span className="text-primary">Risk, System (MARS)</span>
             </h1>
             <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-              Streamline your penetration testing workflow with secure client portals,
-              comprehensive reporting, and role-based access control.
+              Streamline your adversarial risk management and penetration testing workflow with
+              secure portals, comprehensive reporting, and role-based access control.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 onClick={() => setLoginOpen(true)}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg"
               >
-                Sign In to ARES
+                Sign In to MARS
               </Button>
               <Button
                 variant="outline"
@@ -237,9 +237,9 @@ export default function Landing() {
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-2">
               <Shield className="h-6 w-6 text-primary" />
-              <span className="text-lg font-semibold text-white">ARES</span>
+              <span className="text-lg font-semibold text-white">MARS</span>
             </div>
-            <p className="text-gray-400">© 2026 ARES. All rights reserved.</p>
+            <p className="text-gray-400">© 2026 MARS — Manage, Adversarial, Risk, System. All rights reserved.</p>
           </div>
         </div>
       </footer>
@@ -250,7 +250,7 @@ export default function Landing() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-primary" />
-              Sign In to ARES
+              Sign In to MARS
             </DialogTitle>
             <DialogDescription>
               Enter your email and password to access your RBAC portal.

@@ -64,7 +64,7 @@ export function getSession() {
     tableName: "sessions",
   });
   return session({
-    secret: process.env.SESSION_SECRET || "ares-local-dev-session-secret",
+    secret: process.env.SESSION_SECRET || "mars-local-dev-session-secret",
     store: sessionStore,
     resave: false,
     saveUninitialized: false,

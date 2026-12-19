@@ -1,12 +1,13 @@
-# ARES - Advanced Cybersecurity Reporting Platform
+# MARS - Manage, Adversarial, Risk, System
 
-A comprehensive cybersecurity reporting platform designed for penetration testing workflows, featuring secure multi-role portals, advanced vulnerability management, and role-based access control (RBAC) for Administrators, Partners, Direct Clients, Partner Clients, and End Users.
+MARS (**Manage, Adversarial, Risk, System**) is a comprehensive adversarial risk management and cybersecurity reporting platform designed for penetration testing workflows, featuring secure multi-role portals, advanced vulnerability management, and role-based access control (RBAC) for Administrators, Partners, Direct Clients, Partner Clients, and End Users.
 
 ## Downstream Development Team Notice (Upstream Handoff)
 
-> **Action required for downstream development teams**: This repository (`scott-mackenzie/ares`) is the **upstream** source of truth. Pull these changes into your **downstream** dev branches/environments, apply the database migration below, and run the downstream verification checklist before promoting to staging or production.
+> **Action required for downstream development teams**: This repository has been renamed from `scott-mackenzie/ares` to **`scott-mackenzie/mars`** and rebranded to **MARS (Manage, Adversarial, Risk, System)**. This repository (`scott-mackenzie/mars`) is the **upstream** source of truth. Update your local git remotes (`git remote set-url origin https://github.com/scott-mackenzie/mars.git`), pull these changes into your **downstream** dev branches/environments, apply the database migration below, and run the downstream verification checklist before promoting to staging or production.
 
 ### Upstream Changes Ready for Downstream Dev Testing
+- **Project & Repository Rebrand to MARS**: Renamed project and repository from ARES (`scott-mackenzie/ares`) to **MARS — Manage, Adversarial, Risk, System** (`scott-mackenzie/mars`) across all UI views, branding, API key prefixes, docs, and database setup scripts.
 - **5-Role RBAC Model**: Expanded roles to `admin`, `partner`, `direct_client`, `partner_client`, and `end_user` (legacy `client` normalizes to `direct_client`), with dedicated portal views for each role (including the new `EndUserPortal` and distinct `Direct Client` vs `Partner Client` portal views).
 - **Email/Password Authentication & First-Login Password Change**: Added salted `scrypt` password hashing (`server/authUtils.ts`), `POST /api/auth/login`, `POST /api/auth/logout`, and `POST /api/auth/change-password` alongside Replit OIDC. Accounts flagged with `must_change_password = true` automatically prompt for a password change after first sign-in.
 - **Admin RBAC Impersonation**: Added admin-only impersonation (`POST /api/auth/impersonate` and `POST /api/auth/impersonate/stop`) with a top RBAC View Switcher banner to preview any of the 5 RBAC roles or impersonate a specific user account while enforcing that target role's API permissions.
@@ -33,7 +34,7 @@ A comprehensive cybersecurity reporting platform designed for penetration testin
 
 ## 🛡️ Project Overview
 
-ARES provides a complete solution for managing cybersecurity assessments, from initial scoping through final report delivery. The platform supports multiple user roles with dedicated portals, advanced vulnerability tracking, and Purple Team operations (Red Team and Blue Team) functionality.
+MARS provides a complete solution for managing adversarial risk and cybersecurity assessments, from initial scoping through final report delivery. The platform supports multiple user roles with dedicated portals, advanced vulnerability tracking, and Purple Team operations (Red Team and Blue Team) functionality.
 
 ### Key Features
 
@@ -82,7 +83,7 @@ ARES provides a complete solution for managing cybersecurity assessments, from i
 ## 📁 Project Structure
 
 ```
-ares/
+mars/
 ├── client/                          # Frontend React application
 │   ├── src/
 │   │   ├── components/              # React components
@@ -146,7 +147,7 @@ ares/
 
 ### Multi-Role Portal System
 - **Admin Portal**: Complete platform management with Purple Team operations
-  - Red Team Functions: Scheduler, Content Library, Analytics, ARES.AI
+  - Red Team Functions: Scheduler, Content Library, Analytics, MARS.AI
   - Blue Team Functions: Scheduler, Analytics, Security Operations
   - Client management, report oversight, user administration
 - **Partner Portal**: Collaborative assessment management
@@ -166,7 +167,7 @@ ares/
   - Scheduler: Defense activity planning
   - Analytics: Security posture metrics
   - Procedures & Runbooks: Incident response workflows
-  - ARES.AI: ML-powered threat detection
+  - MARS.AI: ML-powered threat detection
 
 ### Advanced Reporting System
 - **Report Management**: Comprehensive assessment lifecycle
@@ -186,8 +187,8 @@ ares/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/scott-mackenzie/ares.git
-   cd ares
+   git clone https://github.com/scott-mackenzie/mars.git
+   cd mars
    ```
 
 2. **Install dependencies**
@@ -198,22 +199,22 @@ ares/
 3. **Configure environment variables**
    ```bash
    # Database connection
-   export DATABASE_URL="postgresql://username:password@localhost:5432/ares_db"
+   export DATABASE_URL="postgresql://username:password@localhost:5432/mars_db"
    
    # Additional PostgreSQL variables (optional)
    export PGHOST=localhost
    export PGPORT=5432
    export PGUSER=your_username
    export PGPASSWORD=your_password
-   export PGDATABASE=ares_db
+   export PGDATABASE=mars_db
    ```
 
 4. **Set up the database**
    ```bash
    # Create database and apply schema
-   createdb ares_db
-   psql -d ares_db -f database/schema-setup.sql
-   psql -d ares_db -f database/performance-indexes.sql
+   createdb mars_db
+   psql -d mars_db -f database/schema-setup.sql
+   psql -d mars_db -f database/performance-indexes.sql
    
    # Or use Drizzle migrations
    npm run db:push
@@ -344,4 +345,4 @@ For support and questions:
 
 ---
 
-**ARES Platform** - Empowering cybersecurity professionals with comprehensive reporting and management capabilities.
+**MARS — Manage, Adversarial, Risk, System** - Empowering cybersecurity professionals with comprehensive adversarial risk management and reporting capabilities.

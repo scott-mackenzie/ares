@@ -1,4 +1,4 @@
--- ARES Cybersecurity Platform Database Schema
+-- MARS (Manage, Adversarial, Risk, System) Database Schema
 -- Complete PostgreSQL setup for external hosting deployment
 -- Generated from Drizzle ORM schema
 

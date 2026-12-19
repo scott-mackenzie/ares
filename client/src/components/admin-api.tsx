@@ -27,7 +27,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 export default function AdminAPI() {
-  const [apiKey, setApiKey] = useState("ares_sk_live_1234567890abcdef");
+  const [apiKey, setApiKey] = useState("mars_sk_live_1234567890abcdef");
   const [testEndpoint, setTestEndpoint] = useState("/api/reports");
   const [testResult, setTestResult] = useState("");
   const { toast } = useToast();
@@ -168,10 +168,10 @@ export default function AdminAPI() {
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <div>
                 <div className="font-medium">Test Key</div>
-                <div className="text-sm text-gray-500 font-mono">ares_sk_test_9876543210fedcba</div>
+                <div className="text-sm text-gray-500 font-mono">mars_sk_test_9876543210fedcba</div>
               </div>
               <div className="flex gap-2">
-                <Button size="sm" variant="outline" onClick={() => copyToClipboard("ares_sk_test_9876543210fedcba")}>
+                <Button size="sm" variant="outline" onClick={() => copyToClipboard("mars_sk_test_9876543210fedcba")}>
                   <Copy className="h-3 w-3" />
                 </Button>
                 <Button size="sm" variant="outline">

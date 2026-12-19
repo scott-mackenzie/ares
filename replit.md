@@ -1,8 +1,8 @@
-# ARES - Advanced Cybersecurity Reporting Platform
+# MARS - Manage, Adversarial, Risk, System
 
 ## Overview
 
-ARES is a comprehensive cybersecurity reporting platform designed for penetration testing workflows. The platform provides secure client portals, advanced vulnerability management, and role-based access control for administrators, partners, and clients. It features a modern web application built with React and TypeScript on the frontend, an Express.js backend with PostgreSQL database, and integrates with Replit's authentication system.
+MARS (Manage, Adversarial, Risk, System) is a comprehensive adversarial risk management and cybersecurity reporting platform designed for penetration testing workflows. The platform provides secure multi-role portals, advanced vulnerability management, and role-based access control for administrators, partners, direct clients, partner clients, and end users. It features a modern web application built with React and TypeScript on the frontend, an Express.js backend with PostgreSQL database, and supports both email/password authentication and Replit's OIDC authentication system.
 
 ## User Preferences
 

@@ -1,4 +1,4 @@
--- ARES Platform Sample Data
+-- MARS (Manage, Adversarial, Risk, System) Sample Data
 -- Optional: Sample data for testing and demonstration
 -- Run this after schema and indexes to populate with demo data
 
@@ -9,7 +9,7 @@ ON CONFLICT DO NOTHING;
 
 -- Insert sample admin user (update with actual admin details when deploying)
 INSERT INTO users (id, email, first_name, last_name, role) 
-VALUES ('admin-user-id', 'admin@aresplatform.com', 'System', 'Administrator', 'admin')
+VALUES ('admin-user-id', 'admin@marsplatform.com', 'System', 'Administrator', 'admin')
 ON CONFLICT (id) DO UPDATE SET 
     email = EXCLUDED.email,
     first_name = EXCLUDED.first_name,

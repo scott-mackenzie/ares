@@ -186,7 +186,7 @@ export default function UserProfileDropdown() {
     ],
     direct_client: [
       "View and download assigned security reports",
-      "Direct communication with the ARES security team",
+      "Direct communication with the MARS security team",
       "No administrative or client-creation access",
     ],
     partner_client: [

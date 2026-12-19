@@ -50,7 +50,7 @@ export default function EndUserPortal() {
         <div className="p-6 border-b border-purple-800">
           <div className="flex items-center space-x-2">
             <Shield className="h-8 w-8 text-primary" />
-            <span className="text-xl font-bold">ARES</span>
+            <span className="text-xl font-bold">MARS</span>
           </div>
           <div className="text-sm text-purple-300 mt-1">End User Portal</div>
         </div>

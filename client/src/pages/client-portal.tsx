@@ -24,7 +24,7 @@ export default function ClientPortal({ variant = "direct_client" }: ClientPortal
   const portalTitle = isPartnerClient ? "Partner Client Portal" : "Direct Client Portal";
   const portalSubtitle = isPartnerClient
     ? "Access partner-delivered security reports and coordinate with your security partner"
-    : "Access your direct security assessment reports and communicate with the ARES team";
+    : "Access your direct security assessment reports and communicate with the MARS team";
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {

@@ -1,4 +1,4 @@
--- ARES Platform Performance Optimization Indexes
+-- MARS (Manage, Adversarial, Risk, System) Performance Optimization Indexes
 -- Run this after the main schema setup to optimize query performance
 
 -- Report-related indexes for dashboard and search operations
